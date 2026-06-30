@@ -1,0 +1,169 @@
+#cgpt-date-cleaner {
+  --cdc-bg: #fff;
+  --cdc-text: #171717;
+  --cdc-muted: #666;
+  --cdc-border: #ddd;
+  --cdc-accent: #10a37f;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483647;
+  color: var(--cdc-text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  #cgpt-date-cleaner {
+    --cdc-bg: #262626;
+    --cdc-text: #f2f2f2;
+    --cdc-muted: #aaa;
+    --cdc-border: #4a4a4a;
+  }
+}
+
+#cgpt-date-cleaner button,
+#cgpt-date-cleaner input {
+  font: inherit;
+}
+
+.cdc-launcher,
+.cdc-primary {
+  color: #fff;
+  background: var(--cdc-accent);
+  border: 0;
+}
+
+.cdc-launcher {
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px #0003;
+  cursor: pointer;
+}
+
+.cdc-panel {
+  position: absolute;
+  right: 0;
+  bottom: 48px;
+  box-sizing: border-box;
+  width: min(390px, calc(100vw - 36px));
+  max-height: min(620px, calc(100vh - 90px));
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--cdc-border);
+  border-radius: 14px;
+  background: var(--cdc-bg);
+  box-shadow: 0 12px 40px #0004;
+}
+
+.cdc-panel[hidden] {
+  display: none;
+}
+
+.cdc-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.cdc-close {
+  color: var(--cdc-muted);
+  background: transparent;
+  border: 0;
+  font-size: 24px !important;
+  cursor: pointer;
+}
+
+.cdc-note,
+.cdc-panel footer {
+  color: var(--cdc-muted);
+}
+
+.cdc-label {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.cdc-date {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--cdc-text);
+  border: 1px solid var(--cdc-border);
+  border-radius: 8px;
+  background: var(--cdc-bg);
+}
+
+.cdc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cdc-actions button {
+  padding: 9px;
+  border: 1px solid var(--cdc-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cdc-delete {
+  color: #fff;
+  background: #c62828;
+}
+
+.cdc-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.cdc-status {
+  margin: 14px 0 8px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: #8882;
+}
+
+.cdc-status[data-kind="error"] {
+  color: #e53935;
+}
+
+.cdc-status[data-kind="ok"] {
+  color: var(--cdc-accent);
+}
+
+.cdc-status[data-kind="warning"] {
+  color: #e08b00;
+}
+
+.cdc-list {
+  max-height: 250px;
+  overflow: auto;
+  margin: 8px 0 14px;
+  padding-left: 28px;
+}
+
+.cdc-list li {
+  padding: 5px 3px;
+  border-bottom: 1px solid var(--cdc-border);
+}
+
+.cdc-list label {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.cdc-list input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--cdc-accent);
+}
+
+.cdc-panel footer {
+  font-size: 12px;
+}
